@@ -26,8 +26,8 @@ function showProject(i, demo=false){
  el('#meta').textContent=series;
  el('#story').innerHTML='<h2 id="projectTitle">'+title+'</h2>'+notes.map((note,n)=>'<p>'+note+'</p>'+(i===0&&n===1?'<figure><img width="1200" height="975" style="height:auto" src="dashboard.jpg" alt="The race dashboard shows a winning margin of 0.042 seconds"><figcaption>Original Wi-Fi dashboard. This race was decided by 42 milliseconds.</figcaption></figure>':'')).join('');
  dialog.setAttribute('aria-labelledby','projectTitle');
- el('#game').hidden=i!==0;dialog.showModal();dialog.scrollTop=0;
- if(demo){play.focus();dialog.scrollTop=dialog.scrollHeight}
+ if(i===0&&!demo)el('#story').insertAdjacentHTML('beforeend','<a class="cta" href="#build">See the full photo journal ↓</a>');el('#game').hidden=i!==0;dialog.showModal();dialog.scrollTop=0;
+ el('#story').hidden=demo;if(demo){el('#meta').textContent='KW–001 / Reaction timer';dialog.setAttribute('aria-labelledby','timerTitle');play.focus()}
 }
 function route(){
  const match=location.hash.match(/^#kw-00([1-5])$/);
@@ -56,3 +56,33 @@ dialog.onclose=()=>{reset('');if(/^#(kw-|timer)/.test(location.hash))history.rep
 route();
 
 
+
+const gallery=[
+ ['track.webp','The assembled track. Each lane drops from the desk and flattens out across the floor.'],
+ ['gate.jpg','The start line. Independent servo gates hold the cars while the lights count down.'],
+ ['controller.webp','The electronics fit underneath the starting lights.'],
+ ['servo.webp','A view from underneath shows the blue horn that moves the gate.'],
+ ['brackets.webp','Paired cardboard brackets hold the infrared components across each lane.'],
+ ['lanes.jpg','The wired track sections. Labels identify which sensor goes to each lane.'],
+ ['dashboard.jpg','The browser scoreboard recorded a winning margin of 0.042 seconds.']
+];
+const viewer=document.createElement('dialog');
+viewer.id='viewer';viewer.setAttribute('aria-label','Project photo');
+viewer.innerHTML='<div class="line"><small>KW–001 / Build journal</small><button aria-label="Close photo">×</button></div><img alt=""><p></p>';
+document.body.append(viewer);
+viewer.querySelector('button').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+document.querySelectorAll('.zoom,.photo-open').forEach(btn=>btn.onclick=()=>{
+ const img=btn.querySelector('img'),full=viewer.querySelector('img');
+ full.src=img.src;full.alt=img.alt;
+ viewer.querySelector('p').textContent=btn.nextElementSibling.textContent;
+ viewer.showModal()
+});
+let current=0;
+document.querySelectorAll('.controls button').forEach((btn,i)=>btn.onclick=()=>{
+ current=(current+(i?1:-1)+gallery.length)%gallery.length;
+ const [src,caption]=gallery[current];
+ el('.gallery img').src=src;el('.gallery img').alt=caption;
+ el('.gallery figcaption').textContent=caption;
+ el('.controls span').textContent=String(current+1).padStart(2,'0')+' / 07'
+});
