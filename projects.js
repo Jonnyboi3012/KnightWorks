@@ -32,7 +32,7 @@ function showProject(i, demo=false){
 function route(){
  const match=location.hash.match(/^#kw-00([1-5])$/);
  if(match||location.hash==='#timer')showProject(match?Number(match[1])-1:0,!match);
- else if(dialog.open)dialog.close();
+ else {if(dialog.open)dialog.close(); displayView(location.hash.slice(1))}
 }
 document.querySelectorAll('[data-id]').forEach(button=>button.onclick=()=>location.hash='kw-00'+(Number(button.dataset.id)+1));
 el('#try').onclick=()=>location.hash='timer';
@@ -52,8 +52,7 @@ play.onclick=()=>{
  if(phase==='idle'){phase='wait';play.textContent='Launch!';message.textContent='Wait for green';step(0)}
  else reset(phase==='go'?Math.round(performance.now()-green)+' ms reaction time':'False start! Try again.');
 };
-dialog.onclose=()=>{reset('');if(/^#(kw-|timer)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)};
-route();
+dialog.onclose=()=>{reset('');if(/^#(kw-|timer)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(active==='intro'?'':'#'+active))};
 
 
 
@@ -86,3 +85,22 @@ document.querySelectorAll('.controls button').forEach((btn,i)=>btn.onclick=()=>{
  el('.gallery figcaption').textContent=caption;
  el('.controls span').textContent=String(current+1).padStart(2,'0')+' / 07'
 });
+let active='intro';
+const query=el('#query'),results=el('#results');
+function displayView(id){
+ active=['projects','build','iteration-zero','knight-shift','about'].includes(id)?id:id==='series'?'iteration-zero':'intro';
+ document.querySelectorAll('main > *').forEach(n=>n.hidden=n.id!==active);
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title='KnightWorks — '+({intro:'Engineering portfolio',projects:'Projects',build:'Gravity drag strip',about:'About','iteration-zero':'Iteration Zero','knight-shift':'Knight Shift'})[active];
+ window.scrollTo({top:0,behavior:'instant'})
+}
+const index=projects.map((p,i)=>[p[0],i?'kw-00'+(i+1):'build',p.join(' ')+' KW-00'+(i+1)+(i?' planned':' Hot Wheels V1 race car completed')]);
+index.push(['Iteration Zero · Design notebook','iteration-zero',el('#iteration-zero').textContent+' drawings Hot Wheels'],['Knight Shift · Workshop notes','knight-shift',el('#knight-shift').textContent+' wiring Hot Wheels'],['About KnightWorks','about',el('#about').textContent],['Reaction timer','timer','Hot Wheels test lights reflexes']);
+function search(){
+ const keys=query.value.trim().toLowerCase().split(/\s+/),found=index.filter(p=>keys.every(k=>p.join(' ').toLowerCase().includes(k)));
+ results.hidden=!keys[0];el('#results small').textContent=found.length?found.length+' result'+(found.length===1?'':'s'):'No matches. Try “servo” or “camera”.';
+ el('#results div').innerHTML=found.map(([title,id])=>'<a href="#'+id+'">'+title+' <b>↗</b></a>').join('')
+}
+query.oninput=search;
+query.form.onsubmit=e=>{e.preventDefault();if(!query.value.trim()){location.hash='projects';return}search();results.scrollIntoView({block:'center'});el('#results a')?.focus({preventScroll:true})};
+displayView(location.hash.slice(1));route();
