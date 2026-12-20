@@ -49,6 +49,33 @@ main>section{margin:0 auto!important;padding:62px 0!important;border:0!important
 .gallery .controls button{background:transparent;color:#222;border:1px solid #aaa}.gallery .controls button:hover{background:#222;color:#fff}#build .gallery figcaption,.feature figure figcaption,#about p,#build p,#projects .card p{color:#494d49}#projects .card small,#projects .line small{color:#545750}.feature .head small{color:var(--tone)}#about h2{color:#222}.directory a:hover b{transform:translate(2px,-2px)}#intro:has(#results:not([hidden])) .cover{padding-bottom:8px}main>section:not([hidden]){scroll-margin-top:150px}html{scroll-behavior:auto}#build .tour{flex-wrap:wrap}#build .tour a{font-size:15px}
 @media(min-width:741px) and (max-width:850px){header{height:auto;padding:18px 0}}@media(max-width:740px){header{height:auto;padding:18px 0}.head img{width:200px}.directory a{font-size:25px}}@media(max-width:370px){nav{font-size:11px}}
 main .feature p,main .feature figcaption,main .feature figure figcaption{color:#393e3b}#build #try{padding:13px 21px;font-size:15px;border-radius:2px}.feature .head{border-left:3px solid var(--tone)}.plate figcaption{color:#4d514c}#about h2{font-size:clamp(38px,5.2vw,76px)}.feature .more:hover,.tour a:hover{color:#aa360e!important}#projects .card:hover{border-color:#cf4715}
+body:is([data-view=projects],[data-view=build],[data-view=iteration-zero],[data-view=knight-shift]){
+ --tone:#ff864f;--edge:#ffffff32;--paper:#171819;--text:#ced0ce;background:linear-gradient(125deg,#232324,transparent 50%),var(--paper);color:#f6f4ee;min-height:100vh
+}
+body[data-view=iteration-zero]{--tone:#66e4fb;--paper:#081c28;--text:#d0e5ea;background:linear-gradient(90deg,#57d8ff09 1px,transparent 1px) 0 0/24px 24px,linear-gradient(#57d8ff09 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse at 85% 8%,#103b4c,transparent 60%),var(--paper)}
+body[data-view=knight-shift]{--tone:#c6acff;--paper:#110f1c;--text:#dbd5eb;background:radial-gradient(ellipse at 80% 5%,#362455,transparent 50%),linear-gradient(160deg,#191427,#0e0e18 85%)}
+body:is([data-view=projects],[data-view=build],[data-view=iteration-zero],[data-view=knight-shift]) :is(header,footer){border-color:var(--edge);color:#f3f3f4}
+body:is([data-view=projects],[data-view=build],[data-view=iteration-zero],[data-view=knight-shift]) footer img{filter:none}
+body[data-view] nav a[aria-current]{color:var(--tone,#ad3f13);text-decoration-color:currentColor}
+body[data-view] nav a:hover{color:var(--tone,#ad3f13)}
+main>section:is(#projects,#build,#iteration-zero,#knight-shift){color:#f7f6f2!important;--tone:inherit}
+main :is(#iteration-zero,#knight-shift) .head{background:transparent;padding:0 0 26px;border:0;border-bottom:1px solid var(--edge)}
+main :is(#iteration-zero,#knight-shift) .head small,body #projects .line small,body #projects .card small,#build small{color:var(--tone)}
+body main :is(#iteration-zero,#knight-shift,#build,#projects) :is(p,figure figcaption,.controls span),body main #projects .card p{color:var(--text)}
+body main #build .gallery figcaption,body main .feature figure figcaption{color:var(--text)}
+body main .feature .more,body main #build .tour a{color:var(--tone)!important;border-bottom:1px solid currentColor;padding:6px 0}
+body main .feature .more:hover,body main #build .tour a:hover{color:white!important}
+body #build .gallery .controls button{border-color:var(--edge);color:white}body #build .gallery .controls button:hover{background:#333}
+#projects #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+#projects #cards .card{display:block;grid-column:auto;border:1px solid #ffffff22;border-radius:2px;background:#202122;color:#faf8f4;overflow:hidden;transition:border-color .2s}
+#projects #cards .card:is(:hover,:focus-visible){border-color:var(--tone)}
+#projects #cards .card img{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;display:block}
+#projects #cards .card>div{padding:24px}#projects #cards .card h3{font:400 clamp(28px,3vw,41px)/1.05 Georgia,serif;margin:14px 0}
+#projects #cards .card p{margin:0}#projects #cards .card small{letter-spacing:1px}
+.feature .zoom img{border:1px solid var(--edge);border-radius:2px}
+.related{border-top:1px solid var(--edge);padding-top:40px;margin-top:70px;display:grid;grid-template-columns:30% 1fr;gap:5%;align-items:center}.related img{width:100%}.related h3{font:400 36px Georgia;letter-spacing:-.04em;margin:10px 0}.related p{margin:10px 0}.related small{color:var(--tone)}
+main #about{display:grid;grid-template-columns:1fr 45%;align-items:center;gap:6%;max-width:1200px}main #about img{width:100%;height:auto;display:block}main #about p{font-size:clamp(17px,1.45vw,20px);line-height:1.62}.contacts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}.contacts a{border-bottom:2px solid #ff672d;padding-bottom:6px;font-weight:bold}
+@media(max-width:760px){#projects #cards,.related,main #about{grid-template-columns:1fr;gap:26px}main #about img{grid-row:1;max-height:400px;object-fit:cover;object-position:center 28%}#projects #cards .card>div{padding:20px}.related{margin-top:44px;padding-top:28px}.related img{max-height:210px;object-fit:cover}main .feature .head{align-items:flex-start}#projects #cards .card small{font-size:10px}}
 </style>
 <link rel="icon" href="canter.svg"><header><a href="#" class="home"><img src="studio.svg" alt="KnightWorks"></a><nav><a href="#projects">Projects</a><a href="#iteration-zero">Iteration Zero</a><a href="#knight-shift">Knight Shift</a><a href="#about">About</a></nav></header>
 <main><div id="intro">
@@ -63,13 +90,13 @@ main .feature p,main .feature figcaption,main .feature figure figcaption{color:#
 <section id="build">
 <div><small>KW–001 / Hot Wheels V1</small>
 <h2>Gravity drag strip</h2>
-<p>The two-lane track released each car independently, recorded its finish time and displayed the result to both drivers.</p>
-<p>An ESP32 ran the lights, servo gates and a Wi-Fi dashboard. The display kept reaction time separate from elapsed time so the drivers could see where they gained or lost the race.</p>
-<div class="tour"><a href="#iteration-zero">Design sketches ↗</a><a href="#knight-shift">Gate mechanism ↗</a></div><button id="try" class="cta">Test your reaction time</button>
+<p>I designed and built this two-lane Hot Wheels drag strip for my freshman EGR 101 final. Each lane had a servo-operated release gate and infrared sensors at the speed trap and finish line.</p>
+<p>I built a web dashboard to control the race and display wins and losses, times, speeds in mph and averages. Its animated starting lights mirrored the physical lights I built above the track.</p>
+<div class="tour"><a href="#iteration-zero">Design sketches ↗</a><a href="#knight-shift">Controller upgrade ↗</a></div><button id="try" class="cta">Test your reaction time</button>
 </div>
 <div class="gallery" aria-label="Hot Wheels build photographs">
 <figure><button class="photo-open" aria-label="Enlarge current image"><img src="track.webp" alt="Two orange lanes descending from the tabletop to the floor"></button><figcaption aria-live="polite">The assembled track. Each lane drops from the desk and flattens out across the floor.</figcaption></figure>
-<div class="controls"><span>01 / 07</span><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div></div>
+<div class="controls"><span>01 / 06</span><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div></div>
 </section>
 <div id="series"></div>
 <section class="feature" id="iteration-zero">
@@ -77,24 +104,30 @@ main .feature p,main .feature figcaption,main .feature figure figcaption{color:#
 <div class="split"><div><h2>How do you time a toy car?</h2>
 <p>My first sketches put a light source on one side of the lane and a detector on the other. As a car passes, it breaks the beam. Repeat the arrangement farther down the track and I can time the trip between two points.</p>
 <p>The drawing on graph paper helped me spot a mechanical problem. The emitter and receiver have to stay aligned, even when the track flexes. I built cardboard brackets to hold them opposite each other.</p>
-<button class="more" data-id="1">Next design brief · Infrared scanner ↗</button></div>
+<a class="more" href="#build">Return to the drag strip ↗</a></div>
 <figure><button class="zoom"><img loading="lazy" src="timing-plan.jpg" alt="Graph paper plan of the two lanes, lights and infrared sensor supports"></button><figcaption>01 &nbsp; / &nbsp; The timing layout and a side view of the sensor mount.</figcaption></figure></div>
 <div class="spread"><figure><button class="zoom"><img loading="lazy" src="notebook.jpg" alt="Handwritten sketches of the release mechanism, garage and wedge"></button><figcaption>02 &nbsp; / &nbsp; Release ideas, housing dimensions and the wedge that supports the track. Open to read the notebook.</figcaption></figure>
 <figure><button class="zoom"><img loading="lazy" src="brackets.webp" alt="Two cardboard sensor brackets with mounting holes"></button><figcaption>03 &nbsp; / &nbsp; A pair of brackets before wiring. The holes set the beam height above the lane.</figcaption></figure></div>
+<aside class="related"><img src="infrared.webp" loading="lazy" alt="Concept render of a sweeping infrared scanner"><div><small>Separate project &nbsp; / &nbsp; Planned</small><h3>Infrared scanner</h3><p>The drag strip detects a break in a beam. In this next project, I’ll rotate a sensor to see which objects reflect infrared light back to it.</p><button class="more" data-id="1">View scanner proposal ↗</button></div></aside>
 </section>
 <section class="feature" id="knight-shift">
 <div class="head"><img src="KnightShift.svg" alt="Knight Shift"><small>01 &nbsp; / &nbsp; Workshop notes</small></div>
-<div class="split"><div><h2>Getting the gates out of the way.</h2>
+<div class="split"><div><h2>Getting an upgrade</h2>
+<p>I switched from a Raspberry Pi 2 to an ESP32. With MicroPython and the ESP32’s built-in Wi-Fi, I could run the gates, read the infrared sensors and serve the race dashboard from one board.</p>
 <p>The first motors took too long to clear the cars. I switched to a small servo on each lane so I could command a holding position and a release position from MicroPython.</p>
 <p>One servo was mounted in reverse. Flipping its movement in code let both lanes use the same release command. A keyboard shortcut or a tap on the dashboard could trigger either gate.</p>
 <p>For the next version, I’d swap the same two cars between lanes and compare repeated runs. That would help separate the effect of the lane from the speed of the car.</p>
 <button class="more" data-id="0">See the original dashboard ↗</button></div>
 <figure><button class="zoom"><img loading="lazy" src="controller.webp" alt="ESP32 and breadboard beneath the cardboard housing and starting lights"></button><figcaption>01 &nbsp; / &nbsp; Beneath the lights, the ESP32 connects the two gates to the web controls.</figcaption></figure></div>
-<div class="spread"><figure><button class="zoom"><img loading="lazy" src="servo.webp" alt="Blue servo horn, gate hardware and wiring under the track"></button><figcaption>02 &nbsp; / &nbsp; The blue servo horn sits just under the orange lane.</figcaption></figure>
-<figure><button class="zoom"><img loading="lazy" src="circuit.webp" alt="Jumper wires connecting the ESP32 and the timing circuit"></button><figcaption>03 &nbsp; / &nbsp; The timing circuit on the bench before it went into the housing.</figcaption></figure></div>
+<div class="spread"><figure><button class="zoom"><img loading="lazy" src="circuit.webp" alt="Jumper wires connecting the ESP32 and the timing circuit"></button><figcaption>02 &nbsp; / &nbsp; The timing circuit on the bench before it went into the housing.</figcaption></figure>
+<figure><button class="zoom"><img loading="lazy" src="gate.jpg" alt="The two starting gates and the physical lights"></button><figcaption>03 &nbsp; / &nbsp; The release gates and starting lights above the two lanes.</figcaption></figure></div>
 </section>
-<section id="projects"><div class="line"><h2>Project index</h2><small>01 built &nbsp; / &nbsp; 04 planned</small></div><div id="cards" class="grid"></div></section>
-<section id="about"><small>Behind KnightWorks</small><h2>About KnightWorks</h2><p>I'm an engineering student learning mechanical design in Autodesk Fusion, embedded programming with MicroPython and web development. On my first race track I had to make moving parts, sensors and a web interface agree on exactly when a race started.</p><p>Next up, I'm exploring robotics and computer vision with an ESP32, a Raspberry Pi 4 and a small collection of reusable parts.</p></section></main>
+<section id="projects"><div class="line"><h2>Project index</h2><small>01 built &nbsp; / &nbsp; 03 planned</small></div><div id="cards" class="grid"></div></section>
+<section id="about"><div><small>Behind KnightWorks</small><h2>About KnightWorks</h2>
+<p>I'm an engineering student learning mechanical and electrical design. I use Autodesk Fusion for 3D modeling, Python and MicroPython for embedded systems, and HTML, JavaScript and CSS to build web pages.</p>
+<p>I'm looking for engineering internships and always finding new projects to design on a student budget.</p>
+</div>
+<img src="portrait.webp" alt="The engineering student behind KnightWorks, outdoors in autumn" loading="lazy"></section></main>
 <footer><img src="KnightWorks.svg" alt="KnightWorks" width="148"> <a href="https://github.com/Jonnyboi3012/KnightWorks">GitHub ↗</a><a href="#">Home ↗</a></footer>
 <dialog><div class="line"><small id="meta"></small><button id="close" aria-label="Close">×</button></div><div id="story"></div><div id="game"><h3 id="timerTitle">Try the starting lights</h3><p>Browser simulation. Press Launch when the fourth light turns green. Your screen and input device affect this time.</p><div id="bulbs"><span></span><span></span><span></span><span></span></div><button class="cta" id="play">Start countdown</button><output aria-live="polite"></output></div></dialog>
-<script src="projects.js?v=studio4"></script></html>
+<script src="projects.js?v=atelier8"></script></html>
